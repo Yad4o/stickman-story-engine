@@ -1,29 +1,23 @@
-# Background generation with Gemini (optional source, alongside free libraries)
+# Backgrounds
 
-## Decisions
-- Output options are chosen per video, not hard-coded:
-  - `language`: `hi` | `en` (voice, captions and on-screen text follow it)
-  - `aspect`: `9:16` (default, for Shorts) | `16:9`
-  - CLI: `python make.py episodes/<name> --lang hi --aspect 9:16`; the same fields can live in `shots.json`.
-- Backgrounds can come from (a) free image libraries or (b) Gemini image generation. Selectable per episode.
+Fully automatic: no review step, no manual regeneration.
 
-## Keeping every frame consistent
-- **The character is never generated.** It is built in code, so it is identical in every shot.
-- Only backgrounds are generated, and **one master image per location**, reused for all shots there.
-  A video of ~2 min needs roughly 6-12 locations, not one image per shot.
-- Different angles inside a location = crops, zooms and pans of the master (free, instant).
-- If a new angle of the same place is needed: image-edit/generation with the master image as a reference
-  plus a fixed "style block" prompt (same palette, lighting, art style, camera height). Not guaranteed
-  identical, so review before use.
-- Keep one shared style prompt per episode, e.g. "dark painterly horror illustration, teal and amber
-  lighting, fog, no characters, no text". Always add "no people" so the stickman layer is the only character.
-- Generate at the target aspect ratio (or wider) and keep the subject area clear for the stickman.
-- Save every generated image + prompt in `episodes/<name>/assets/` so reruns do not cost quota.
+- One image per **location** (not per shot). A 2-minute story uses 6-8 locations.
+- Each image is cached in `.cache/bg/` under a hash of (provider, aspect, style, description). Same story again = zero API calls.
+  Changing the description or style makes a new image; switching aspect makes a new image.
+- The stickman is drawn by code, never generated, so he is identical in every shot.
+- Camera moves (push-in, pans) are crops of the one image, so a location looks the same across all its shots.
+- Every background gets the same dark teal colour grade and vignette, so mixed sources feel like one video.
 
-## Quota / cost (needs checking against the live pricing page, it changes often)
-Free-tier availability of Gemini image models has been reported inconsistently and changed several times
-in 2025-2026. Check with a real test call using your own key before planning around it.
-Rough need: 2 videos/day x ~6-12 masters x ~2-3 attempts each = about 25-70 images/day.
-Fallback if free tier does not allow image generation: paid usage is reported at roughly $0.04 per image
-(Gemini 2.5 Flash Image), so about $1-3 per day at that volume, or use free libraries for backgrounds.
-Never commit the API key; it goes only in `.env`.
+## Providers (`--bg`)
+- `gemini` (default): Google image model, key in `.env` as `GEMINI_API_KEY`. Calls are paced (~6.5 s apart) for the free tier.
+  If Gemini fails the run continues: a quota/key problem disables Gemini for the rest of the run, other errors only affect that
+  location. Failed locations get a placeholder and the result is listed in `out/<title>/metadata.json` under `backgrounds`.
+- `library`: your own images at `assets/library/<location_id>.png|jpg|webp` (free packs, see ASSET_SOURCES.md).
+- `placeholder`: generated dark scene. For tests.
+
+## Free tier
+Whether the free Gemini tier allows image generation changes over time and varies by key. Run
+`python -m storyengine check-gemini` once; it makes one real call and tells you plainly. Estimated need: 2 videos/day x 6-8
+locations = about 12-16 images/day if nothing fails.
+Override the model with `GEMINI_IMAGE_MODEL` in `.env` if Google renames it.

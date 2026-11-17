@@ -14,7 +14,7 @@ in `assets/catalog.json`.
 ## Audio
 - Freesound.org: SFX, license varies per sound (CC0 / CC-BY).
 - Pixabay audio / YouTube Audio Library: music and SFX with their own terms.
-- Existing `roblox-animation/public/audio` synth SFX and music can be reused (self-made).
+- Your own synth SFX from the roblox-animation repo can be reused (self-made).
 
 ## Tools
 - Blender (blender.org), ffmpeg, Python 3.11+.

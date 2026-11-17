@@ -1,0 +1,14 @@
+{
+  "title": "Aakhri Bus",
+  "language": "hi",
+  "aspect": "9:16",
+  "locations": {
+    "bus_inside": "interior of an old yellow school bus at night, rain on the windows, torn brown seats, a single dim amber light",
+    "road": "a deserted foggy road at night with a dark car with glowing headlights, tall bare trees"
+  },
+  "shots": [
+    {"text": "रात के आठ बजे थे और मैं आखिरी बस में अकेला था।", "location": "bus_inside", "pose": "sit", "face": "worried"},
+    {"text": "फोन पर एक अनजान नंबर से मैसेज आया।", "location": "bus_inside", "pose": "hold_phone", "face": "sweating", "overlay": {"type": "phone", "text": "वो मिस्टर हेल नहीं हैं। तुरंत बस से उतर जाओ!"}},
+    {"text": "बाहर एक गाड़ी लाइट जलाकर खड़ी थी।", "location": "road", "pose": "stand", "face": "shocked", "framing": "wide", "place": "left"}
+  ]
+}

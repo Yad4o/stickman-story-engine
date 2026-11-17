@@ -1,0 +1,20 @@
+{
+  "title": "The Last Bus",
+  "language": "en",
+  "aspect": "9:16",
+  "style": "dark painterly horror illustration, moody teal and amber lighting, heavy fog, soft brush strokes, cinematic",
+  "character": {"hoodie": "#3b6fb5"},
+  "locations": {
+    "bus_inside": "interior of an old yellow school bus at night, rain on the windows, torn brown seats, a single dim amber light",
+    "bus_stop": "a lonely bus stop in a foggy forest road at night, a yellow school bus with red tail lights driving away",
+    "road": "a deserted foggy road at night with a dark car with glowing headlights, tall bare trees"
+  },
+  "shots": [
+    {"text": "It was eight at night and I was the only one on the last bus home.", "location": "bus_inside", "pose": "sit", "face": "worried", "framing": "medium", "camera": "push_in", "overlay": {"type": "title", "text": "THE LAST BUS"}},
+    {"text": "The bus stopped in the middle of nowhere.", "location": "bus_stop", "pose": "none", "camera": "pan_right"},
+    {"text": "My phone buzzed with a message from an unknown number.", "location": "bus_inside", "pose": "hold_phone", "face": "sweating", "framing": "medium", "camera": "pull_out", "overlay": {"type": "phone", "text": "That is not Mr. Hale driving. Get off the bus right now!"}},
+    {"text": "I looked up. The driver had not moved in ten minutes.", "location": "bus_inside", "pose": "stand", "face": "scared", "framing": "close", "camera": "push_in"},
+    {"text": "Outside, a car was waiting with its headlights on.", "location": "road", "pose": "stand", "face": "shocked", "framing": "wide", "place": "left", "camera": "pan_left"},
+    {"text": "I ran.", "location": "road", "pose": "walk", "face": "scared", "framing": "wide", "place": "right", "camera": "static"}
+  ]
+}
