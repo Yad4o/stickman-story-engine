@@ -1,0 +1,25 @@
+{
+  "episode": "example",
+  "format": "16:9",
+  "fps": 30,
+  "language": "hi",
+  "shots": [
+    {
+      "id": "s01",
+      "text": "Raat ke aath baje, aakhri bus mein main akela tha.",
+      "bg": "bus_interior night",
+      "character": {"pose": "sit", "face": "worried"},
+      "camera": {"move": "push_in", "amount": 0.08},
+      "sfx": ["engine_hum"]
+    },
+    {
+      "id": "s02",
+      "text": "Phone par ek message aaya.",
+      "bg": "bus_interior night",
+      "character": {"pose": "hold_phone", "face": "sweating"},
+      "camera": {"move": "pan_right", "amount": 0.05},
+      "overlay": {"type": "phone_text", "text": "Turant bus se utar jao!"},
+      "sfx": ["phone_buzz"]
+    }
+  ]
+}

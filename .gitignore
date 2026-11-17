@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+.DS_Store
+assets/library/
+episodes/*/render/
+episodes/*/out/
