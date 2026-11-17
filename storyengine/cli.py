@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from . import gemini
+from .config import ROOT, Options, load_env
+from .story import StoryError, load_story
+from .voice import VoiceError
+
+
+def main(argv: list[str] | None = None) -> int:
+    load_env()
+    ap = argparse.ArgumentParser(prog="storyengine", description="Story file in, stickman video out.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    r = sub.add_parser("run", help="make the video")
+    r.add_argument("story", type=Path)
+    r.add_argument("--lang", choices=["hi", "en"], help="override the story's language")
+    r.add_argument("--aspect", choices=["9:16", "16:9"], help="override the story's aspect (default 9:16)")
+    r.add_argument("--bg", choices=["gemini", "library", "placeholder"], default="gemini")
+    r.add_argument("--voice", choices=["edge", "silent"], default="edge")
+    r.add_argument("--quality", choices=["draft", "final"], default="final")
+    r.add_argument("--no-captions", action="store_true")
+    r.add_argument("--music", help="path to a music file for a quiet background bed")
+    r.add_argument("--out", type=Path, default=ROOT / "out")
+    r.add_argument("--workers", type=int, default=0)
+
+    v = sub.add_parser("validate", help="check a story file without rendering")
+    v.add_argument("story", type=Path)
+
+    sub.add_parser("check-gemini", help="test whether your Gemini key can generate images (free tier check)")
+    sub.add_parser("prompt", help="print the prompt to give ChatGPT/Claude so they write the story file")
+
+    a = ap.parse_args(argv)
+
+    if a.cmd == "check-gemini":
+        res = gemini.check()
+        print(("OK: " if res["ok"] else "NOT OK: ") + res["verdict"])
+        if not res["ok"]:
+            print("detail:", res["detail"])
+        return 0 if res["ok"] else 1
+
+    if a.cmd == "prompt":
+        print((ROOT / "prompts" / "story_writer.md").read_text(encoding="utf-8"))
+        return 0
+
+    try:
+        if a.cmd == "validate":
+            s = load_story(a.story)
+            print(f"OK: '{s.title}' - {len(s.shots)} shots, {len(s.locations)} locations, {s.language}, {s.aspect}")
+            return 0
+        from .pipeline import run
+        opts = Options(lang=a.lang, aspect=a.aspect, bg=a.bg, voice=a.voice, quality=a.quality,
+                       captions=not a.no_captions, out_dir=a.out, workers=a.workers, music=a.music)
+        run(a.story, opts)
+        return 0
+    except (VoiceError, RuntimeError) as e:
+        print(f"Run failed: {e}", file=sys.stderr)
+        return 1
+    except StoryError as e:
+        print("Story file problems:", file=sys.stderr)
+        for p in e.problems:
+            print(" -", p, file=sys.stderr)
+        return 2
