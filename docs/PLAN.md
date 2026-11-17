@@ -53,9 +53,13 @@ and face, camera move, optional on-screen text (phone message), optional sfx.
 5. **M5 - Full episode:** script -> mp4 in one command, 16:9 and 9:16.
 6. **M6 - Polish:** phone-text popups, SFX/music library, thumbnail, publish folder.
 
+## 7b. Decided
+- Language (`hi`/`en`) and aspect (`9:16` default / `16:9`) are selectable per video.
+- Backgrounds: free libraries or Gemini-generated masters, see [BACKGROUND_GENERATION.md](BACKGROUND_GENERATION.md).
+
 ## 8. Open questions
-- 16:9, 9:16, or both from the same shots.json?
-- Voice language per video (Hindi / English / mix) and which TTS (Edge TTS free vs ElevenLabs).
+- Which TTS: Edge TTS (free) vs ElevenLabs?
+- Does the free Gemini tier actually allow image generation for this key (test call needed)?
 - Do we accept photo backgrounds with a painterly filter, or need illustrated packs?
 - Is Blender required for everything, or is Blender only the character/camera and ffmpeg does the rest?
   (Decide after M1 timing.)
