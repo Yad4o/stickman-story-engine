@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import gemini
+from . import cloudflare, gemini
 from .config import ROOT, Options, load_env
 from .story import StoryError, load_story
 from .voice import VoiceError
@@ -19,7 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("story", type=Path)
     r.add_argument("--lang", choices=["hi", "en"], help="override the story's language")
     r.add_argument("--aspect", choices=["9:16", "16:9"], help="override the story's aspect (default 9:16)")
-    r.add_argument("--bg", choices=["gemini", "library", "placeholder"], default="gemini")
+    r.add_argument("--bg", choices=["auto", "cloudflare", "gemini", "library", "placeholder"], default="auto",
+                   help="auto = Cloudflare, then Gemini, then placeholder")
     r.add_argument("--voice", choices=["edge", "silent"], default="edge")
     r.add_argument("--quality", choices=["draft", "final"], default="final")
     r.add_argument("--no-captions", action="store_true")
@@ -31,12 +32,13 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("story", type=Path)
 
     sub.add_parser("check-gemini", help="test whether your Gemini key can generate images (free tier check)")
+    sub.add_parser("check-cloudflare", help="test your Cloudflare Workers AI credentials (free image generation)")
     sub.add_parser("prompt", help="print the prompt to give ChatGPT/Claude so they write the story file")
 
     a = ap.parse_args(argv)
 
-    if a.cmd == "check-gemini":
-        res = gemini.check()
+    if a.cmd in ("check-gemini", "check-cloudflare"):
+        res = (gemini if a.cmd == "check-gemini" else cloudflare).check()
         print(("OK: " if res["ok"] else "NOT OK: ") + res["verdict"])
         if not res["ok"]:
             print("detail:", res["detail"])

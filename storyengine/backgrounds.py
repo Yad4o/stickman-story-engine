@@ -7,12 +7,14 @@ from __future__ import annotations
 
 import hashlib
 import io
+import os
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from . import gemini
+from . import cloudflare, gemini
+from .imageerrors import FATAL_KINDS, ImageError
 from .config import ROOT
 from .story import Story
 
@@ -58,13 +60,56 @@ def _library_file(loc: str) -> Path | None:
     return None
 
 
+PROVIDER_ORDER = {"auto": ["cloudflare", "gemini"], "cloudflare": ["cloudflare"], "gemini": ["gemini"]}
+
+
+def crop_to_aspect(img: Image.Image, aspect: str) -> Image.Image:
+    """Centre-crop to the video aspect (some models only return squares)."""
+    aw, ah = (9, 16) if aspect == "9:16" else (16, 9)
+    target = aw / ah
+    cur = img.width / img.height
+    if abs(cur - target) < 0.01:
+        return img
+    if cur > target:
+        w = int(img.height * target)
+        x = (img.width - w) // 2
+        return img.crop((x, 0, x + w, img.height))
+    h = int(img.width / target)
+    y = (img.height - h) // 2
+    return img.crop((0, y, img.width, y + h))
+
+
+def _has_credentials(prov: str) -> bool:
+    if prov == "cloudflare":
+        return cloudflare.has_credentials()
+    return bool(os.environ.get("GEMINI_API_KEY"))
+
+
+def _generate(prov: str, story: Story, desc: str) -> bytes:
+    if prov == "cloudflare":
+        prompt = (f"{story.style}. {desc}. Empty scene with nobody in it, no text, no watermark, "
+                  f"{'tall vertical' if story.aspect == '9:16' else 'wide'} composition, lower middle left uncluttered.")
+        return cloudflare.generate_with_retry(prompt, story.aspect)
+    prompt = (f"{story.style}. Scene: {desc}. No people, no characters, no text, no watermark. "
+              f"Keep the lower middle of the frame uncluttered. Aspect ratio {story.aspect}.")
+    return gemini.generate_with_retry(prompt, story.aspect)
+
+
 def ensure_backgrounds(story: Story, size: tuple[int, int], provider: str, cache_dir: Path,
                        log=print) -> dict[str, dict]:
-    """Return {location: {"path": Path, "source": str}} for every location in the story."""
+    """Return {location: {"path": Path, "source": str}} for every location in the story.
+
+    provider: auto (Cloudflare, then Gemini) | cloudflare | gemini | library | placeholder.
+    A provider with missing/invalid credentials or no quota is dropped for the rest of the run.
+    """
     out_dir = cache_dir / "bg"
     out_dir.mkdir(parents=True, exist_ok=True)
     result: dict[str, dict] = {}
-    gemini_ok = provider == "gemini"
+    enabled = list(PROVIDER_ORDER.get(provider, []))
+    for prov in list(enabled):
+        if not _has_credentials(prov):
+            log(f"  [bg] {prov}: no credentials in .env - skipping")
+            enabled.remove(prov)
     for loc, desc in story.locations.items():
         if provider == "library":
             f = _library_file(loc)
@@ -72,26 +117,30 @@ def ensure_backgrounds(story: Story, size: tuple[int, int], provider: str, cache
                 result[loc] = {"path": f, "source": "library"}
                 continue
             log(f"  [bg] {loc}: no file assets/library/{loc}.png - using placeholder")
-        if gemini_ok:
-            key = _key("gemini", story.aspect, story.style, desc)
-            cached = out_dir / f"{loc}-{key}.png"
+        done = False
+        for prov in list(enabled):
+            key = _key(prov, story.aspect, story.style, desc)
+            cached = out_dir / f"{loc}-{prov}-{key}.png"
             if cached.exists():
                 result[loc] = {"path": cached, "source": "cache"}
                 log(f"  [bg] {loc}: cached")
-                continue
-            prompt = (f"{story.style}. Scene: {desc}. No people, no characters, no text, no watermark. "
-                      f"Keep the lower middle of the frame uncluttered. Aspect ratio {story.aspect}.")
+                done = True
+                break
             try:
-                data = gemini.generate_with_retry(prompt, story.aspect)
-                Image.open(io.BytesIO(data)).convert("RGB").save(cached)
-                result[loc] = {"path": cached, "source": "gemini"}
-                log(f"  [bg] {loc}: generated with Gemini")
-                continue
-            except gemini.GeminiError as e:
-                log(f"  [bg] {loc}: Gemini failed ({e.kind}): {e}")
-                if e.kind in ("no_key", "invalid_key", "no_free_quota"):
-                    gemini_ok = False
-                    log("  [bg] Gemini disabled for the rest of this run; using placeholders")
+                data = _generate(prov, story, desc)
+                img = crop_to_aspect(Image.open(io.BytesIO(data)).convert("RGB"), story.aspect)
+                img.save(cached)
+                result[loc] = {"path": cached, "source": prov}
+                log(f"  [bg] {loc}: generated with {prov}")
+                done = True
+                break
+            except ImageError as e:
+                log(f"  [bg] {loc}: {prov} failed ({e.kind}): {e}")
+                if e.kind in FATAL_KINDS:
+                    enabled.remove(prov)
+                    log(f"  [bg] {prov} disabled for the rest of this run")
+        if done:
+            continue
         pkey = _key("placeholder", loc, desc)
         ppath = out_dir / f"{loc}-{pkey}-placeholder.png"
         if not ppath.exists():

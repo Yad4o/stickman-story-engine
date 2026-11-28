@@ -8,19 +8,15 @@ import time
 import urllib.error
 import urllib.request
 
+from .imageerrors import ImageError
+
 DEFAULT_MODEL = "gemini-2.5-flash-image"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 _last_call = 0.0
 
 
-class GeminiError(RuntimeError):
-    """kind: no_key | invalid_key | no_free_quota | rate_limited | blocked | server | other"""
-
-    def __init__(self, kind: str, message: str, status: int | None = None):
-        super().__init__(message)
-        self.kind = kind
-        self.status = status
+GeminiError = ImageError   # kept for backwards compatibility
 
 
 def classify(status: int, body: dict | str) -> tuple[str, str]:

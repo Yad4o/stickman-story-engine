@@ -42,7 +42,7 @@ def frame_size(aspect: str, quality: str) -> tuple[int, int]:
 class Options:
     lang: str | None = None          # override story language: hi | en
     aspect: str | None = None        # override story aspect: 9:16 | 16:9
-    bg: str = "gemini"               # gemini | library | placeholder
+    bg: str = "auto"                 # auto | cloudflare | gemini | library | placeholder
     voice: str = "edge"              # edge | silent
     quality: str = "final"           # draft | final
     captions: bool = True
