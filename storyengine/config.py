@@ -43,7 +43,7 @@ class Options:
     lang: str | None = None          # override story language: hi | en
     aspect: str | None = None        # override story aspect: 9:16 | 16:9
     bg: str = "auto"                 # auto | cloudflare | gemini | library | placeholder
-    voice: str = "edge"              # edge | silent
+    voice: str = "auto"              # auto | elevenlabs | edge | silent
     quality: str = "final"           # draft | final
     captions: bool = True
     out_dir: Path = ROOT / "out"

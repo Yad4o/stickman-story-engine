@@ -19,6 +19,19 @@ LANGS = ("hi", "en")
 ASPECT_VALUES = ("9:16", "16:9")
 AUTO_CAMERAS = ("push_in", "pan_left", "pull_out", "pan_right")
 
+# Optional per-shot delivery -> Eleven v3 audio tag put in front of the line (ignored by other voices).
+DELIVERIES = {
+    "calm": "[calm]", "whisper": "[whispers]", "scared": "[nervous]", "sad": "[sorrowful]",
+    "shocked": "[gasps]", "creepy": "[whispers][ominous]", "urgent": "[urgent]", "crying": "[crying]",
+    "tense": "[tense]", "exhausted": "[sighs]",
+}
+TAG_RE = re.compile(r"\[[^\[\]]*\]")
+
+
+def strip_tags(text: str) -> str:
+    """Remove [audio tags] and tidy spaces: for captions and for voices that cannot act on tags."""
+    return re.sub(r"\s+", " ", TAG_RE.sub(" ", text)).strip()
+
 DEFAULT_STYLE = (
     "dark painterly horror illustration, moody teal and amber lighting, fog, "
     "soft brush strokes, cinematic, high detail"
@@ -35,7 +48,7 @@ class StoryError(ValueError):
 class Shot:
     index: int
     text: str                 # shown in captions
-    speech: str               # read by TTS (defaults to text)
+    speech: str               # read by TTS; may contain [audio tags] for ElevenLabs v3 (defaults to text)
     location: str
     pose: str = "stand"
     face: str = "neutral"
@@ -44,6 +57,7 @@ class Shot:
     place: str = "center"
     overlay: dict | None = None
     pause: float = 0.35
+    delivery: str | None = None
 
 
 @dataclass
@@ -57,6 +71,7 @@ class Story:
     shots: list[Shot]
     voice: str | None = None
     rate: str = "+0%"
+    eleven_voice: str | None = None
     music: str | None = None
     slug: str = field(default="story")
 
@@ -107,7 +122,8 @@ def load_story(source: str | Path | dict, lang: str | None = None, aspect: str |
         if not isinstance(s, dict):
             problems.append(f"{tag}: must be an object")
             continue
-        text = str(s.get("text", "")).strip()
+        raw_text = str(s.get("text", "")).strip()
+        text = strip_tags(raw_text)
         if not text:
             problems.append(f"{tag}: text is empty")
         loc = s.get("location")
@@ -128,6 +144,9 @@ def load_story(source: str | Path | dict, lang: str | None = None, aspect: str |
         if overlay is not None:
             if not isinstance(overlay, dict) or overlay.get("type") not in OVERLAYS or not str(overlay.get("text", "")).strip():
                 problems.append(f"{tag}: overlay needs type in {OVERLAYS} and a text")
+        delivery = s.get("delivery")
+        if delivery is not None and delivery not in DELIVERIES:
+            problems.append(f"{tag}: delivery {delivery!r} not in {tuple(DELIVERIES)}")
         try:
             pause = float(s.get("pause", 0.35))
         except (TypeError, ValueError):
@@ -135,11 +154,11 @@ def load_story(source: str | Path | dict, lang: str | None = None, aspect: str |
             pause = 0.35
         if camera == "auto":
             camera = AUTO_CAMERAS[i % len(AUTO_CAMERAS)]
-        shots.append(Shot(i, text, str(s.get("speech") or text).strip(), str(loc), pose, face,
-                          camera, framing, place, overlay, pause))
+        shots.append(Shot(i, text, str(s.get("speech") or raw_text).strip(), str(loc), pose, face,
+                          camera, framing, place, overlay, pause, delivery))
 
     if problems:
         raise StoryError(problems)
     return Story(title=title, language=language, aspect=asp, style=str(data.get("style") or DEFAULT_STYLE),
                  hoodie=hoodie, locations=dict(locations), shots=shots, voice=data.get("voice"),
-                 rate=str(data.get("rate", "+0%")), music=data.get("music"), slug=slugify(title) if re.search(r"[A-Za-z0-9]", title) else slugify(Path(source).stem if not isinstance(source, dict) else "story"))
+                 rate=str(data.get("rate", "+0%")), eleven_voice=data.get("eleven_voice"), music=data.get("music"), slug=slugify(title) if re.search(r"[A-Za-z0-9]", title) else slugify(Path(source).stem if not isinstance(source, dict) else "story"))

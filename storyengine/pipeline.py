@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -48,6 +49,21 @@ def build_audio(spoken, timings, total: float, work: Path, music: str | None) ->
     _run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex_script", str(script),
           "-map", out_label, "-t", f"{total:.4f}", str(wav)])
     return wav
+
+
+def verify_audio(video: Path) -> dict:
+    """Read the finished file back: is there an audio track, and is it actually audible?"""
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                            "stream=codec_name,duration", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    has_audio = bool(probe.stdout.strip())
+    mean_db = None
+    if has_audio:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vn", "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"mean_volume:\s*(-?[\d.]+|-inf) dB", r.stderr)
+        if m:
+            mean_db = float("-inf") if m.group(1) == "-inf" else float(m.group(1))
+    return {"has_audio": has_audio, "mean_db": mean_db, "codec": probe.stdout.strip().split(",")[0] if has_audio else None}
 
 
 def run(story_path: str | Path, opts: Options, log=print) -> dict:
@@ -101,10 +117,21 @@ def run(story_path: str | Path, opts: Options, log=print) -> dict:
     _run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav),
           "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", f"{total:.4f}", str(final)])
 
+    audio_info = verify_audio(final)
+    narration = out_root / f"{story.slug}_{story.language}_narration.mp3"
+    _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "192k", str(narration)])
+    if opts.voice != "silent":
+        if not audio_info["has_audio"]:
+            raise RuntimeError(f"The finished video has NO audio track: {final}")
+        if audio_info["mean_db"] is not None and audio_info["mean_db"] < -50:
+            raise RuntimeError(f"The finished video's audio is silent (mean {audio_info['mean_db']} dB): {final}")
+    stamp(f"audio check: {audio_info['codec']} track present, mean volume {audio_info['mean_db']} dB "
+          f"(narration also saved as {narration.name})")
+
     meta = {
         "title": story.title, "language": story.language, "aspect": story.aspect, "size": list(size), "fps": fps,
         "duration_seconds": round(total, 2), "render_seconds": round(time.time() - t0, 1),
-        "video": str(final), "voice": opts.voice,
+        "video": str(final), "voice": opts.voice, "narration": str(narration), "audio": audio_info,
         "backgrounds": {k: v["source"] for k, v in bgs.items()},
         "shots": [{"n": s.index + 1, "start": round(t.start, 2), "duration": round(t.duration, 2), "text": s.text}
                   for s, t in zip(story.shots, timings)],
