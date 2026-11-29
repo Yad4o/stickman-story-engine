@@ -24,7 +24,8 @@
       "overlay": {
         "type": "title",
         "text": "दरवाज़ा मत खोलना"
-      }
+      },
+      "speech": "[calm][reflective] दिवाली की छुट्टियाँ थीं। [short pause] पूरा हॉस्टल खाली था। [short pause] सिर्फ़ मैं था।"
     },
     {
       "text": "तीसरी मंज़िल। एक टिमटिमाती ट्यूबलाइट। चालीस बंद कमरे।",
@@ -33,7 +34,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "pan_right",
-      "place": "center"
+      "place": "center",
+      "speech": "[quietly] तीसरी मंज़िल। [short pause] एक टिमटिमाती ट्यूबलाइट। [short pause] चालीस बंद कमरे।"
     },
     {
       "text": "रात के दो बजे थे और मैं परीक्षा की पढ़ाई कर रहा था।",
@@ -42,7 +44,8 @@
       "face": "neutral",
       "framing": "medium",
       "camera": "pan_left",
-      "place": "center"
+      "place": "center",
+      "speech": "[calm] रात के दो बजे थे और मैं परीक्षा की पढ़ाई कर रहा था।"
     },
     {
       "text": "तभी किसी ने दस्तक दी। तीन धीमी दस्तकें।",
@@ -51,7 +54,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[whispers] तभी किसी ने दस्तक दी। [short pause] तीन धीमी दस्तकें।"
     },
     {
       "text": "मैं जम गया। इस मंज़िल पर मेरे अलावा कोई नहीं रहता था।",
@@ -60,7 +64,8 @@
       "face": "scared",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[nervous][breathless] मैं जम गया। [short pause] इस मंज़िल पर मेरे अलावा कोई नहीं रहता था।"
     },
     {
       "text": "बेटा, दरवाज़ा खोल। मैं हूँ... माँ।",
@@ -69,7 +74,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[softly][sweetly] बेटा, दरवाज़ा खोल। [short pause] मैं हूँ... [short pause] माँ।"
     },
     {
       "text": "वो उसी की आवाज़ थी। बिल्कुल वही आवाज़।",
@@ -78,7 +84,8 @@
       "face": "shocked",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[gasps][whispers] वो उसी की आवाज़ थी। [short pause] बिल्कुल वही आवाज़।"
     },
     {
       "text": "लेकिन दोपहर में माँ ने कहा था कि वो गाँव में घर पर है, चार सौ किलोमीटर दूर।",
@@ -87,7 +94,8 @@
       "face": "sweating",
       "framing": "medium",
       "camera": "pull_out",
-      "place": "right"
+      "place": "right",
+      "speech": "[nervous] लेकिन दोपहर में माँ ने कहा था कि वो गाँव में घर पर है, चार सौ किलोमीटर दूर।"
     },
     {
       "text": "काँपते हाथों से मैंने उन्हें मैसेज भेजा।",
@@ -101,7 +109,8 @@
         "type": "phone",
         "text": "माँ, आप अभी कहाँ हो?",
         "label": "माँ को"
-      }
+      },
+      "speech": "[trembling voice] काँपते हाथों से मैंने उन्हें मैसेज भेजा।"
     },
     {
       "text": "जवाब कुछ ही सेकंड में आ गया।",
@@ -115,7 +124,8 @@
         "type": "phone",
         "text": "घर पर, सो रही हूँ। क्यों बेटा?",
         "label": "माँ"
-      }
+      },
+      "speech": "[breathless][urgent] जवाब कुछ ही सेकंड में आ गया।"
     },
     {
       "text": "बाहर से आवाज़ फिर आई, और धीमी। बेटा, बहुत ठंड लग रही है। जल्दी खोल।",
@@ -124,7 +134,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[softly][eerie] बाहर से आवाज़ फिर आई, और धीमी। [short pause] बेटा, बहुत ठंड लग रही है। [short pause] जल्दी खोल।"
     },
     {
       "text": "मैं दबे पाँव दरवाज़े तक गया और छेद से बाहर झाँका।",
@@ -133,7 +144,8 @@
       "face": "worried",
       "framing": "wide",
       "camera": "pan_left",
-      "place": "left"
+      "place": "left",
+      "speech": "[whispers] मैं दबे पाँव दरवाज़े तक गया और छेद से बाहर झाँका।"
     },
     {
       "text": "कोई नहीं था। दरवाज़े के नीचे कोई परछाईं नहीं। पैर तक नहीं।",
@@ -142,7 +154,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "pull_out",
-      "place": "center"
+      "place": "center",
+      "speech": "[whispers][tense] कोई नहीं था। [short pause] दरवाज़े के नीचे कोई परछाईं नहीं। [short pause] पैर तक नहीं।"
     },
     {
       "text": "फिर भी आवाज़ वहीं थी। इतनी पास कि साँस महसूस हो।",
@@ -151,7 +164,8 @@
       "face": "sweating",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[shaky][whispers] फिर भी आवाज़ वहीं थी। इतनी पास कि साँस महसूस हो।"
     },
     {
       "text": "मैं पीछे हटा, बिस्तर पर बैठा और मुँह दबा लिया।",
@@ -160,7 +174,8 @@
       "face": "scared",
       "framing": "medium",
       "camera": "push_in",
-      "place": "left"
+      "place": "left",
+      "speech": "[frightened] मैं पीछे हटा, बिस्तर पर बैठा और मुँह दबा लिया।"
     },
     {
       "text": "दस्तकें तेज़ होती गईं। और तेज़। फिर अचानक सन्नाटा।",
@@ -169,7 +184,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "static",
-      "place": "center"
+      "place": "center",
+      "speech": "[tense] दस्तकें तेज़ होती गईं। [short pause] और तेज़। [short pause] फिर अचानक सन्नाटा।"
     },
     {
       "text": "सुबह तीन बजकर तैंतीस मिनट पर सब थम गया। मैं सोया नहीं।",
@@ -178,7 +194,8 @@
       "face": "worried",
       "framing": "medium",
       "camera": "pull_out",
-      "place": "center"
+      "place": "center",
+      "speech": "[exhausted][sighs] सुबह तीन बजकर तैंतीस मिनट पर सब थम गया। [short pause] मैं सोया नहीं।"
     },
     {
       "text": "सुबह मैंने दरवाज़ा खोला। सीढ़ियों से मेरे कमरे तक गीले पैरों के निशान थे।",
@@ -187,7 +204,8 @@
       "face": "shocked",
       "framing": "wide",
       "camera": "pan_right",
-      "place": "left"
+      "place": "left",
+      "speech": "[quiet][ominous] सुबह मैंने दरवाज़ा खोला। [short pause] सीढ़ियों से मेरे कमरे तक गीले पैरों के निशान थे।"
     },
     {
       "text": "निशान आए थे। लेकिन वापस जाने का कोई निशान नहीं था।",
@@ -196,7 +214,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[ominous][whispers] निशान आए थे। [short pause] लेकिन वापस जाने का कोई निशान नहीं था।"
     },
     {
       "text": "तभी माँ का फोन आया। वो रो रही थीं।",
@@ -205,7 +224,8 @@
       "face": "worried",
       "framing": "medium",
       "camera": "push_in",
-      "place": "right"
+      "place": "right",
+      "speech": "[crying] तभी माँ का फोन आया। वो रो रही थीं।"
     },
     {
       "text": "कल रात मैंने तेरी आवाज़ अपने दरवाज़े के बाहर सुनी। तू कह रहा था, माँ, खोल दो।",
@@ -214,7 +234,8 @@
       "face": "scared",
       "framing": "close",
       "camera": "push_in",
-      "place": "right"
+      "place": "right",
+      "speech": "[sobbing][shaky] कल रात मैंने तेरी आवाज़ अपने दरवाज़े के बाहर सुनी। तू कह रहा था, माँ, खोल दो।"
     },
     {
       "text": "वो खोलने ही वाली थीं। फिर उन्हें याद आया कि मैं चार सौ किलोमीटर दूर हूँ।",
@@ -223,7 +244,8 @@
       "face": "sad",
       "framing": "medium",
       "camera": "static",
-      "place": "right"
+      "place": "right",
+      "speech": "[sorrowful] वो खोलने ही वाली थीं। [short pause] फिर उन्हें याद आया कि मैं चार सौ किलोमीटर दूर हूँ।"
     },
     {
       "text": "हम दोनों में से किसी ने दरवाज़ा नहीं खोला। हमने एक-दूसरे को बचा लिया।",
@@ -232,7 +254,8 @@
       "face": "sad",
       "framing": "medium",
       "camera": "pull_out",
-      "place": "center"
+      "place": "center",
+      "speech": "[sighs][softly] हम दोनों में से किसी ने दरवाज़ा नहीं खोला। [short pause] हमने एक-दूसरे को बचा लिया।"
     },
     {
       "text": "उसी शाम माँ का एक और मैसेज आया।",
@@ -246,7 +269,8 @@
         "type": "phone",
         "text": "बेटा, मैं तुझे लेने आ रही हूँ। रात की ट्रेन से। दो बजे तक पहुँच जाऊँगी।",
         "label": "माँ"
-      }
+      },
+      "speech": "[nervous][whispers] उसी शाम माँ का एक और मैसेज आया।"
     },
     {
       "text": "रात के दो बजे। दरवाज़े पर तीन धीमी दस्तकें।",
@@ -255,7 +279,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[whispers][ominous] रात के दो बजे। [short pause] दरवाज़े पर तीन धीमी दस्तकें।"
     },
     {
       "text": "और तभी मेरा फोन बजने लगा। स्क्रीन पर लिखा था, माँ।",
@@ -264,7 +289,8 @@
       "face": "scared",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[terrified][whispers] और तभी मेरा फोन बजने लगा। [short pause] स्क्रीन पर लिखा था, माँ।"
     },
     {
       "text": "इनमें से एक असली है। और मुझे नहीं पता कौन सी। क्या आप दरवाज़ा खोलते?",
@@ -273,7 +299,8 @@
       "face": "shocked",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[slowly][whispers] इनमें से एक असली है। [short pause] और मुझे नहीं पता कौन सी। [short pause] [long pause] [whispers] क्या आप दरवाज़ा खोलते?"
     }
   ]
 }

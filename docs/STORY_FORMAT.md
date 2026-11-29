@@ -13,9 +13,11 @@ Check it before rendering: `python -m storyengine validate stories/<name>.json` 
 | `style` | top | one art-style line added to every background prompt (keeps all scenes consistent) |
 | `character.hoodie` | top | hex colour of the stickman's hoodie |
 | `voice`, `rate` | top | optional Edge TTS voice name and speed, e.g. `en-IN-PrabhatNeural`, `+10%` |
+| `eleven_voice` | top | optional ElevenLabs voice name or id (else `.env`) |
 | `locations` | top | `{id: description}`; one background image is made per location |
 | `shots[].text` | shot | narration, shown as captions |
-| `shots[].speech` | shot | optional different text for the voice |
+| `shots[].speech` | shot | the line as acted by the voice, with `[audio tags]` for ElevenLabs v3 (see [VOICE.md](VOICE.md)); defaults to `text` |
+| `shots[].delivery` | shot | optional shortcut tag: `calm whisper scared sad shocked creepy urgent crying tense exhausted` |
 | `shots[].location` | shot | an id from `locations` |
 | `pose` | shot | `none stand sit hold_phone point walk` |
 | `face` | shot | `neutral worried scared sweating shocked smile sad angry` |

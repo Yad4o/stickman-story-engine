@@ -24,7 +24,8 @@
       "overlay": {
         "type": "title",
         "text": "DON'T OPEN THE DOOR"
-      }
+      },
+      "speech": "[calm][reflective] Diwali break. [short pause] The whole hostel was empty. [short pause] Except me."
     },
     {
       "text": "Third floor. One flickering tube light. Forty closed rooms.",
@@ -33,7 +34,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "pan_right",
-      "place": "center"
+      "place": "center",
+      "speech": "[quietly] Third floor. [short pause] One flickering tube light. [short pause] Forty closed rooms."
     },
     {
       "text": "It was 2 AM, and I was studying for my exam.",
@@ -42,7 +44,8 @@
       "face": "neutral",
       "framing": "medium",
       "camera": "pan_left",
-      "place": "center"
+      "place": "center",
+      "speech": "[calm] It was 2 AM, and I was studying for my exam."
     },
     {
       "text": "Then someone knocked. Three slow knocks.",
@@ -51,7 +54,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[whispers] Then someone knocked. [short pause] Three slow knocks."
     },
     {
       "text": "I froze. Nobody else lived on this floor.",
@@ -60,7 +64,8 @@
       "face": "scared",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[nervous][breathless] I froze. [short pause] Nobody else lived on this floor."
     },
     {
       "text": "Beta, open the door. It's me. Mom.",
@@ -69,7 +74,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[softly][sweetly] Beta, open the door. [short pause] It's me. [short pause] Mom."
     },
     {
       "text": "It was her voice. Exactly her voice.",
@@ -78,7 +84,8 @@
       "face": "shocked",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[gasps][whispers] It was her voice. [short pause] Exactly her voice."
     },
     {
       "text": "But that afternoon, Mom had told me she was home in the village, four hundred kilometers away.",
@@ -87,7 +94,8 @@
       "face": "sweating",
       "framing": "medium",
       "camera": "pull_out",
-      "place": "right"
+      "place": "right",
+      "speech": "[nervous] But that afternoon, Mom had told me she was home in the village, four hundred kilometers away."
     },
     {
       "text": "With shaking hands, I sent her a message.",
@@ -101,7 +109,8 @@
         "type": "phone",
         "text": "Mom, where are you right now?",
         "label": "To: Mom"
-      }
+      },
+      "speech": "[trembling voice] With shaking hands, I sent her a message."
     },
     {
       "text": "Her reply came in seconds.",
@@ -115,7 +124,8 @@
         "type": "phone",
         "text": "At home, sleeping. Why, beta?",
         "label": "Mom"
-      }
+      },
+      "speech": "[breathless][urgent] Her reply came in seconds."
     },
     {
       "text": "Outside, the voice spoke again, softer. Beta, I'm so cold. Please hurry.",
@@ -124,7 +134,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[softly][eerie] Outside, the voice spoke again, softer. [short pause] Beta, I'm so cold. [short pause] Please hurry."
     },
     {
       "text": "I tiptoed to the door and looked through the peephole.",
@@ -133,7 +144,8 @@
       "face": "worried",
       "framing": "wide",
       "camera": "pan_left",
-      "place": "left"
+      "place": "left",
+      "speech": "[whispers] I tiptoed to the door and looked through the peephole."
     },
     {
       "text": "Nobody. Not a single shadow under the door. Not even feet.",
@@ -142,7 +154,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "pull_out",
-      "place": "center"
+      "place": "center",
+      "speech": "[whispers][tense] Nobody. [short pause] Not a single shadow under the door. [short pause] Not even feet."
     },
     {
       "text": "But the voice was right there. Close enough to breathe on me.",
@@ -151,7 +164,8 @@
       "face": "sweating",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[shaky][whispers] But the voice was right there. Close enough to breathe on me."
     },
     {
       "text": "I backed away, sat on my bed, and covered my mouth.",
@@ -160,7 +174,8 @@
       "face": "scared",
       "framing": "medium",
       "camera": "push_in",
-      "place": "left"
+      "place": "left",
+      "speech": "[frightened] I backed away, sat on my bed, and covered my mouth."
     },
     {
       "text": "The knocking got faster. Faster. And then, silence.",
@@ -169,7 +184,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "static",
-      "place": "center"
+      "place": "center",
+      "speech": "[tense] The knocking got faster. [short pause] Faster. [short pause] And then, silence."
     },
     {
       "text": "At 3:33 AM it stopped. I did not sleep.",
@@ -178,7 +194,8 @@
       "face": "worried",
       "framing": "medium",
       "camera": "pull_out",
-      "place": "center"
+      "place": "center",
+      "speech": "[exhausted][sighs] At 3:33 AM it stopped. [short pause] I did not sleep."
     },
     {
       "text": "At dawn, I opened the door. Wet footprints led from the stairs to my room.",
@@ -187,7 +204,8 @@
       "face": "shocked",
       "framing": "wide",
       "camera": "pan_right",
-      "place": "left"
+      "place": "left",
+      "speech": "[quiet][ominous] At dawn, I opened the door. [short pause] Wet footprints led from the stairs to my room."
     },
     {
       "text": "They came. But there were no footprints going back.",
@@ -196,7 +214,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[ominous][whispers] They came. [short pause] But there were no footprints going back."
     },
     {
       "text": "Then Mom called me, crying.",
@@ -205,7 +224,8 @@
       "face": "worried",
       "framing": "medium",
       "camera": "push_in",
-      "place": "right"
+      "place": "right",
+      "speech": "[crying] Then Mom called me, crying."
     },
     {
       "text": "Last night, I heard YOUR voice outside our door. You kept saying, Mom, please open it.",
@@ -214,7 +234,8 @@
       "face": "scared",
       "framing": "close",
       "camera": "push_in",
-      "place": "right"
+      "place": "right",
+      "speech": "[sobbing][shaky] Last night, I heard YOUR voice outside our door. You kept saying, Mom, please open it."
     },
     {
       "text": "She almost did. Then she remembered, I was four hundred kilometers away.",
@@ -223,7 +244,8 @@
       "face": "sad",
       "framing": "medium",
       "camera": "static",
-      "place": "right"
+      "place": "right",
+      "speech": "[sorrowful] She almost did. [short pause] Then she remembered, I was four hundred kilometers away."
     },
     {
       "text": "Neither of us opened the door. We saved each other without knowing.",
@@ -232,7 +254,8 @@
       "face": "sad",
       "framing": "medium",
       "camera": "pull_out",
-      "place": "center"
+      "place": "center",
+      "speech": "[sighs][softly] Neither of us opened the door. [short pause] We saved each other without knowing."
     },
     {
       "text": "That evening, a new message from Mom.",
@@ -246,7 +269,8 @@
         "type": "phone",
         "text": "Beta, I'm coming to get you. Night train. I'll reach by 2 AM.",
         "label": "Mom"
-      }
+      },
+      "speech": "[nervous][whispers] That evening, a new message from Mom."
     },
     {
       "text": "2 AM. Three slow knocks on the door.",
@@ -255,7 +279,8 @@
       "face": "neutral",
       "framing": "wide",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[whispers][ominous] 2 AM. [short pause] Three slow knocks on the door."
     },
     {
       "text": "And my phone started ringing. The screen said, Mom.",
@@ -264,7 +289,8 @@
       "face": "scared",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[terrified][whispers] And my phone started ringing. [short pause] The screen said, Mom."
     },
     {
       "text": "One of them is real. And I have no idea which one. Would you open the door?",
@@ -273,7 +299,8 @@
       "face": "shocked",
       "framing": "close",
       "camera": "push_in",
-      "place": "center"
+      "place": "center",
+      "speech": "[slowly][whispers] One of them is real. [short pause] And I have no idea which one. [short pause] [long pause] [whispers] Would you open the door?"
     }
   ]
 }

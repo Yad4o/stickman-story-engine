@@ -13,7 +13,8 @@ JSON shape:
   "shots": [
     {
       "text": "narration shown as captions and spoken",
-      "speech": "optional - only if the spoken version must differ (e.g. spell out 'Mr.' as 'Mister')",
+      "speech": "the line as it should be ACTED by a voice actor, with [audio tags] (see below). Keep `text` clean.",
+      "delivery": "optional shortcut instead of a tag: calm | whisper | scared | sad | shocked | creepy | urgent | crying | tense | exhausted",
       "location": "one of the ids in locations",
       "pose": "none | stand | sit | hold_phone | point | walk",
       "face": "neutral | worried | scared | sweating | shocked | smile | sad | angry",
@@ -36,3 +37,14 @@ Rules:
 - Hinglish (Hindi written in Latin letters): set "language": "en" and add "voice": "en-IN-PrabhatNeural" at the top level, so it is read naturally.
 - Start with a hook in the first sentence. End on a twist or a cliffhanger.
 - "language", "aspect", "pause", "place", "camera", "overlay" and "speech" are optional.
+
+Voice direction (ElevenLabs v3 reads [audio tags] in square brackets; the tags are never shown in captions):
+- Write "speech" for EVERY shot: the same words as "text" plus tags. "text" has no tags at all.
+- Emotion tags go at the start of a line or right before the word they colour: [whispers] [nervous] [terrified] [sighs]
+  [gasps] [crying] [sobbing] [trembling voice] [breathless] [calm] [ominous] [softly] [shouts] [laughs nervously].
+- Pauses: [short pause] and [long pause]. Use a [long pause] before a reveal and before the final line.
+- Build the performance like a campfire storyteller: calm and low at the start, whispering at secrets and danger, faster and
+  breathless in chase moments, a long pause before a twist. Do not tag every sentence the same way; vary it.
+- Use short sentences, ellipses ("...") and dashes for natural rhythm. Characters quoted in the story get their own tone
+  (a crying mother: [crying]; a creepy voice: [whispers][ominous]).
+- Tags are always in English, even inside Hindi text.
