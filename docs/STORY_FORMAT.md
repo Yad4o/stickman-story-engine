@@ -22,7 +22,7 @@ Check it before rendering: `python -m storyengine validate stories/<name>.json` 
 | `framing` | shot | `wide medium close` |
 | `place` | shot | `left center right` |
 | `camera` | shot | `auto static push_in pull_out pan_left pan_right` (`auto` rotates through moves) |
-| `overlay` | shot | `{"type": "phone" or "title", "text": "..."}` |
+| `overlay` | shot | `{"type": "phone" or "title", "text": "...", "label": "Mom"}`; `label` is the sender line on a phone card (default "Unknown number") |
 | `pause` | shot | seconds of silence after the line (default 0.35) |
 
 Hindi: Devanagari text works out of the box (captions use Noto Sans Devanagari, included).

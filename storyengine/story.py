@@ -142,4 +142,4 @@ def load_story(source: str | Path | dict, lang: str | None = None, aspect: str |
         raise StoryError(problems)
     return Story(title=title, language=language, aspect=asp, style=str(data.get("style") or DEFAULT_STYLE),
                  hoodie=hoodie, locations=dict(locations), shots=shots, voice=data.get("voice"),
-                 rate=str(data.get("rate", "+0%")), music=data.get("music"), slug=slugify(title))
+                 rate=str(data.get("rate", "+0%")), music=data.get("music"), slug=slugify(title) if re.search(r"[A-Za-z0-9]", title) else slugify(Path(source).stem if not isinstance(source, dict) else "story"))

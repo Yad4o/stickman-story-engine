@@ -1,0 +1,279 @@
+{
+  "title": "रात दो बजे माँ की आवाज़",
+  "language": "hi",
+  "aspect": "9:16",
+  "style": "dark painterly horror illustration, moody teal and amber lighting, heavy shadows, soft brush strokes, cinematic, high detail",
+  "character": {
+    "hoodie": "#3b6fb5"
+  },
+  "locations": {
+    "hostel_room": "a small cramped college hostel room at 2 AM, a single desk lamp, books piled on a desk, a narrow bed, rain on the window, long dark shadows",
+    "corridor": "a long empty hostel corridor at night, a flickering tube light, rows of closed doors, peeling paint, deep shadows",
+    "door": "the inside of a closed old wooden room door with a rusty latch and a thin line of weak yellow light under it, dark room",
+    "corridor_dawn": "the same long hostel corridor at dawn, cold pale blue light from a window, wet muddy footprints on the floor leading from the staircase to one closed door"
+  },
+  "shots": [
+    {
+      "text": "दिवाली की छुट्टियाँ थीं। पूरा हॉस्टल खाली था। सिर्फ़ मैं था।",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "center",
+      "overlay": {
+        "type": "title",
+        "text": "दरवाज़ा मत खोलना"
+      }
+    },
+    {
+      "text": "तीसरी मंज़िल। एक टिमटिमाती ट्यूबलाइट। चालीस बंद कमरे।",
+      "location": "corridor",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "pan_right",
+      "place": "center"
+    },
+    {
+      "text": "रात के दो बजे थे और मैं परीक्षा की पढ़ाई कर रहा था।",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "neutral",
+      "framing": "medium",
+      "camera": "pan_left",
+      "place": "center"
+    },
+    {
+      "text": "तभी किसी ने दस्तक दी। तीन धीमी दस्तकें।",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "मैं जम गया। इस मंज़िल पर मेरे अलावा कोई नहीं रहता था।",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "scared",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "बेटा, दरवाज़ा खोल। मैं हूँ... माँ।",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "वो उसी की आवाज़ थी। बिल्कुल वही आवाज़।",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "shocked",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "लेकिन दोपहर में माँ ने कहा था कि वो गाँव में घर पर है, चार सौ किलोमीटर दूर।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "sweating",
+      "framing": "medium",
+      "camera": "pull_out",
+      "place": "right"
+    },
+    {
+      "text": "काँपते हाथों से मैंने उन्हें मैसेज भेजा।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "static",
+      "place": "right",
+      "overlay": {
+        "type": "phone",
+        "text": "माँ, आप अभी कहाँ हो?",
+        "label": "माँ को"
+      }
+    },
+    {
+      "text": "जवाब कुछ ही सेकंड में आ गया।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "scared",
+      "framing": "medium",
+      "camera": "static",
+      "place": "right",
+      "overlay": {
+        "type": "phone",
+        "text": "घर पर, सो रही हूँ। क्यों बेटा?",
+        "label": "माँ"
+      }
+    },
+    {
+      "text": "बाहर से आवाज़ फिर आई, और धीमी। बेटा, बहुत ठंड लग रही है। जल्दी खोल।",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "मैं दबे पाँव दरवाज़े तक गया और छेद से बाहर झाँका।",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "worried",
+      "framing": "wide",
+      "camera": "pan_left",
+      "place": "left"
+    },
+    {
+      "text": "कोई नहीं था। दरवाज़े के नीचे कोई परछाईं नहीं। पैर तक नहीं।",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "pull_out",
+      "place": "center"
+    },
+    {
+      "text": "फिर भी आवाज़ वहीं थी। इतनी पास कि साँस महसूस हो।",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "sweating",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "मैं पीछे हटा, बिस्तर पर बैठा और मुँह दबा लिया।",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "scared",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "left"
+    },
+    {
+      "text": "दस्तकें तेज़ होती गईं। और तेज़। फिर अचानक सन्नाटा।",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "static",
+      "place": "center"
+    },
+    {
+      "text": "सुबह तीन बजकर तैंतीस मिनट पर सब थम गया। मैं सोया नहीं।",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "pull_out",
+      "place": "center"
+    },
+    {
+      "text": "सुबह मैंने दरवाज़ा खोला। सीढ़ियों से मेरे कमरे तक गीले पैरों के निशान थे।",
+      "location": "corridor_dawn",
+      "pose": "stand",
+      "face": "shocked",
+      "framing": "wide",
+      "camera": "pan_right",
+      "place": "left"
+    },
+    {
+      "text": "निशान आए थे। लेकिन वापस जाने का कोई निशान नहीं था।",
+      "location": "corridor_dawn",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "तभी माँ का फोन आया। वो रो रही थीं।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "right"
+    },
+    {
+      "text": "कल रात मैंने तेरी आवाज़ अपने दरवाज़े के बाहर सुनी। तू कह रहा था, माँ, खोल दो।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "scared",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "right"
+    },
+    {
+      "text": "वो खोलने ही वाली थीं। फिर उन्हें याद आया कि मैं चार सौ किलोमीटर दूर हूँ।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "sad",
+      "framing": "medium",
+      "camera": "static",
+      "place": "right"
+    },
+    {
+      "text": "हम दोनों में से किसी ने दरवाज़ा नहीं खोला। हमने एक-दूसरे को बचा लिया।",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "sad",
+      "framing": "medium",
+      "camera": "pull_out",
+      "place": "center"
+    },
+    {
+      "text": "उसी शाम माँ का एक और मैसेज आया।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "shocked",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "right",
+      "overlay": {
+        "type": "phone",
+        "text": "बेटा, मैं तुझे लेने आ रही हूँ। रात की ट्रेन से। दो बजे तक पहुँच जाऊँगी।",
+        "label": "माँ"
+      }
+    },
+    {
+      "text": "रात के दो बजे। दरवाज़े पर तीन धीमी दस्तकें।",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "और तभी मेरा फोन बजने लगा। स्क्रीन पर लिखा था, माँ।",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "scared",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "इनमें से एक असली है। और मुझे नहीं पता कौन सी। क्या आप दरवाज़ा खोलते?",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "shocked",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "title": "Mom's Voice at 2 AM",
+  "language": "en",
+  "aspect": "9:16",
+  "style": "dark painterly horror illustration, moody teal and amber lighting, heavy shadows, soft brush strokes, cinematic, high detail",
+  "character": {
+    "hoodie": "#3b6fb5"
+  },
+  "locations": {
+    "hostel_room": "a small cramped college hostel room at 2 AM, a single desk lamp, books piled on a desk, a narrow bed, rain on the window, long dark shadows",
+    "corridor": "a long empty hostel corridor at night, a flickering tube light, rows of closed doors, peeling paint, deep shadows",
+    "door": "the inside of a closed old wooden room door with a rusty latch and a thin line of weak yellow light under it, dark room",
+    "corridor_dawn": "the same long hostel corridor at dawn, cold pale blue light from a window, wet muddy footprints on the floor leading from the staircase to one closed door"
+  },
+  "shots": [
+    {
+      "text": "Diwali break. The whole hostel was empty. Except me.",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "center",
+      "overlay": {
+        "type": "title",
+        "text": "DON'T OPEN THE DOOR"
+      }
+    },
+    {
+      "text": "Third floor. One flickering tube light. Forty closed rooms.",
+      "location": "corridor",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "pan_right",
+      "place": "center"
+    },
+    {
+      "text": "It was 2 AM, and I was studying for my exam.",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "neutral",
+      "framing": "medium",
+      "camera": "pan_left",
+      "place": "center"
+    },
+    {
+      "text": "Then someone knocked. Three slow knocks.",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "I froze. Nobody else lived on this floor.",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "scared",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "Beta, open the door. It's me. Mom.",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "It was her voice. Exactly her voice.",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "shocked",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "But that afternoon, Mom had told me she was home in the village, four hundred kilometers away.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "sweating",
+      "framing": "medium",
+      "camera": "pull_out",
+      "place": "right"
+    },
+    {
+      "text": "With shaking hands, I sent her a message.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "static",
+      "place": "right",
+      "overlay": {
+        "type": "phone",
+        "text": "Mom, where are you right now?",
+        "label": "To: Mom"
+      }
+    },
+    {
+      "text": "Her reply came in seconds.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "scared",
+      "framing": "medium",
+      "camera": "static",
+      "place": "right",
+      "overlay": {
+        "type": "phone",
+        "text": "At home, sleeping. Why, beta?",
+        "label": "Mom"
+      }
+    },
+    {
+      "text": "Outside, the voice spoke again, softer. Beta, I'm so cold. Please hurry.",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "I tiptoed to the door and looked through the peephole.",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "worried",
+      "framing": "wide",
+      "camera": "pan_left",
+      "place": "left"
+    },
+    {
+      "text": "Nobody. Not a single shadow under the door. Not even feet.",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "pull_out",
+      "place": "center"
+    },
+    {
+      "text": "But the voice was right there. Close enough to breathe on me.",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "sweating",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "I backed away, sat on my bed, and covered my mouth.",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "scared",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "left"
+    },
+    {
+      "text": "The knocking got faster. Faster. And then, silence.",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "static",
+      "place": "center"
+    },
+    {
+      "text": "At 3:33 AM it stopped. I did not sleep.",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "pull_out",
+      "place": "center"
+    },
+    {
+      "text": "At dawn, I opened the door. Wet footprints led from the stairs to my room.",
+      "location": "corridor_dawn",
+      "pose": "stand",
+      "face": "shocked",
+      "framing": "wide",
+      "camera": "pan_right",
+      "place": "left"
+    },
+    {
+      "text": "They came. But there were no footprints going back.",
+      "location": "corridor_dawn",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "Then Mom called me, crying.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "worried",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "right"
+    },
+    {
+      "text": "Last night, I heard YOUR voice outside our door. You kept saying, Mom, please open it.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "scared",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "right"
+    },
+    {
+      "text": "She almost did. Then she remembered, I was four hundred kilometers away.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "sad",
+      "framing": "medium",
+      "camera": "static",
+      "place": "right"
+    },
+    {
+      "text": "Neither of us opened the door. We saved each other without knowing.",
+      "location": "hostel_room",
+      "pose": "sit",
+      "face": "sad",
+      "framing": "medium",
+      "camera": "pull_out",
+      "place": "center"
+    },
+    {
+      "text": "That evening, a new message from Mom.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "shocked",
+      "framing": "medium",
+      "camera": "push_in",
+      "place": "right",
+      "overlay": {
+        "type": "phone",
+        "text": "Beta, I'm coming to get you. Night train. I'll reach by 2 AM.",
+        "label": "Mom"
+      }
+    },
+    {
+      "text": "2 AM. Three slow knocks on the door.",
+      "location": "door",
+      "pose": "none",
+      "face": "neutral",
+      "framing": "wide",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "And my phone started ringing. The screen said, Mom.",
+      "location": "hostel_room",
+      "pose": "hold_phone",
+      "face": "scared",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    },
+    {
+      "text": "One of them is real. And I have no idea which one. Would you open the door?",
+      "location": "hostel_room",
+      "pose": "stand",
+      "face": "shocked",
+      "framing": "close",
+      "camera": "push_in",
+      "place": "center"
+    }
+  ]
+}

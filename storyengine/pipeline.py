@@ -82,7 +82,7 @@ def run(story_path: str | Path, opts: Options, log=print) -> dict:
             bg=str(bgs[shot.location]["path"]), pose=shot.pose, face=shot.face, framing=shot.framing,
             place=shot.place, camera=shot.camera, hoodie=story.hoodie, overlay=shot.overlay,
             captions=opts.captions, words=[(w, s, e) for w, s, e in sp.words], font=font, font_latin=font_latin,
-            phone_label="अनजान नंबर" if story.language == "hi" else "Unknown number",
+            phone_label=(shot.overlay or {}).get("label") or ("अनजान नंबर" if story.language == "hi" else "Unknown number"),
             preset=q["preset"], crf=q["crf"], out=str(work / f"shot{shot.index:03d}.mp4"),
             thumb=str(out_root / "thumbnail.png") if shot.index == thumb_idx else None,
             first=shot.index == 0, last=shot.index == len(story.shots) - 1,
